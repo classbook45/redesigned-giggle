@@ -141,6 +141,23 @@ jobs:
           VITEEOF
           npm install -D @types/node
 
+      # ── 7b. Polyfill ViewTransition types (not in TS 5.4 DOM lib) ──────────
+      - name: Write view-transition type declarations
+        working-directory: lustre-cakes
+        run: |
+          cat > src/view-transition.d.ts << 'DTS'
+          // ViewTransition API — not yet in TypeScript's DOM lib at 5.4
+          interface ViewTransition {
+            readonly ready: Promise<void>;
+            readonly finished: Promise<void>;
+            readonly updateCallbackDone: Promise<void>;
+            skipTransition(): void;
+          }
+          interface Document {
+            startViewTransition(callback?: () => Promise<void> | void): ViewTransition;
+          }
+          DTS
+
       # ── 8. Write index.css ────────────────────────────────────────────────
       - name: Write index.css
         working-directory: lustre-cakes
@@ -669,7 +686,7 @@ jobs:
             "compilerOptions": {
               "target": "ES2022",
               "useDefineForClassFields": true,
-              "lib": ["ES2022", "DOM", "DOM.Iterable", "DOM.Next"],
+              "lib": ["ES2022", "DOM", "DOM.Iterable"],
               "module": "ESNext",
               "skipLibCheck": true,
               "moduleResolution": "bundler",
