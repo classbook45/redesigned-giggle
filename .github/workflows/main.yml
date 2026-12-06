@@ -44,7 +44,7 @@ jobs:
       - name: Install Tailwind & shadcn deps
         working-directory: lustre-cakes
         run: |
-          npm install -D tailwindcss@3 postcss autoprefixer
+          npm install -D tailwindcss@3 postcss autoprefixer typescript@~5.4
           npx tailwindcss init -p
           npm install class-variance-authority clsx tailwind-merge lucide-react @radix-ui/react-slot
 
@@ -682,7 +682,6 @@ jobs:
               "noUnusedLocals": false,
               "noUnusedParameters": false,
               "noFallthroughCasesInSwitch": true,
-              "baseUrl": ".",
               "paths": { "@/*": ["./src/*"] }
             },
             "include": ["src"]
@@ -697,7 +696,6 @@ jobs:
               "module": "ESNext",
               "moduleResolution": "bundler",
               "allowSyntheticDefaultImports": true,
-              "baseUrl": ".",
               "paths": { "@/*": ["./src/*"] }
             },
             "include": ["vite.config.ts"]
